@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodboard — Rafli &amp; Dita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #5C1A1B;
+    --rose:     #B85042;
+    --gold:     #B89968;
+    --moss:     #6B7A4B;
+    --forest:   #4A5235;
+    --cream:    #F5EFE6;
+
+    --bg:           var(--cream);
+    --bg-elevated:  #FBF7EE;
+    --bg-deep:      #2A1414;
+    --text:         #1d1a16;
+    --text-2:       #4a423b;
+    --text-3:       #7a6f63;
+    --text-onDark:  #f6efe2;
+    --text-onDark-2:#c8b8a0;
+    --hairline:     rgba(29,26,22,0.10);
+    --hairline-onDark: rgba(246,239,226,0.14);
+    --accent:       var(--burgundy);
+    --link:         var(--rose);
+
+    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Helvetica Neue", "Inter", system-ui, sans-serif;
+    --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+
+    --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --max: 980px;
+    --max-wide: 1200px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sf);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-weight: 400;
+  }
+  ::selection { background: var(--text); color: var(--bg); }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  .eyebrow {
+    font-family: var(--sf);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    text-transform: none;
+  }
+  .eyebrow.muted { color: var(--text-3); font-weight: 500; }
+
+  .headline {
+    font-family: var(--sf);
+    font-weight: 600;
+    font-size: clamp(40px, 6.5vw, 88px);
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+    color: var(--text);
+  }
+  .headline em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+
+  .subhead {
+    font-family: var(--sf);
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 400;
+    line-height: 1.28;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+    max-width: 36ch;
+  }
+  .body-lg {
+    font-family: var(--sf);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text-2);
+    max-width: 56ch;
+  }
+  .body {
+    font-family: var(--sf);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-2);
+    max-width: 56ch;
+  }
+  .caption {
+    font-family: var(--sf);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-3);
+    letter-spacing: 0;
+  }
+
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 100;
+    transition: width 0.12s linear;
+  }
+
+  .runhead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 44px;
+    background: rgba(245, 239, 230, 0.82);
+    backdrop-filter: saturate(160%) blur(20px);
+    -webkit-backdrop-filter: saturate(160%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+  }
+  .runhead .inner {
+    width: 100%;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--sf);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    letter-spacing: -0.005em;
+  }
+  .runhead .brand {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .runhead .brand .mono {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .runhead .meta { color: var(--text-3); }
+
+  .rail {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .rail a {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--sf);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-3);
+    opacity: 0.65;
+    transition: opacity 0.4s var(--ease-apple), color 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
+  }
+  .rail a .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--text-3);
+    transition: background 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
+  }
+  .rail a .label {
+    opacity: 0; transform: translateX(6px);
+    transition: opacity 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+    white-space: nowrap;
+  }
+  .rail a:hover { opacity: 1; color: var(--text); }
+  .rail a:hover .label { opacity: 1; transform: translateX(0); }
+  .rail a.active { opacity: 1; color: var(--text); }
+  .rail a.active .dot { background: var(--accent); transform: scale(1.5); }
+  .rail a.active .label { opacity: 1; transform: translateX(0); }
+  @media (max-width: 1100px) { .rail { display: none; } }
+
+  section.section {
+    padding: 120px 22px;
+    position: relative;
+  }
+  section.section.dark {
+    background: var(--bg-deep);
+    color: var(--text-onDark);
+  }
+  section.section.dark .headline { color: var(--text-onDark); }
+  section.section.dark .subhead { color: var(--text-onDark-2); }
+  section.section.dark .body, section.section.dark .body-lg { color: var(--text-onDark-2); }
+  section.section.dark .eyebrow.muted { color: var(--text-onDark-2); }
+  section.section.dark .caption { color: var(--text-onDark-2); }
+
+  .container { max-width: var(--max); margin: 0 auto; }
+  .container-wide { max-width: var(--max-wide); margin: 0 auto; }
+
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-header .eyebrow { margin-bottom: 16px; display: inline-block; }
+  .section-header .headline { margin: 0 auto 18px; max-width: 16ch; }
+  .section-header .subhead { margin: 0 auto; }
+
+  .split {
+    display: block;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .split-head {
+    position: sticky;
+    top: 44px;
+    z-index: 30;
+    margin: 0 auto 56px;
+    padding: 28px 22px 22px;
+    text-align: center;
+    background: rgba(245, 239, 230, 0.86);
+    backdrop-filter: saturate(160%) blur(20px);
+    -webkit-backdrop-filter: saturate(160%) blur(20px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .split-head .eyebrow { display: inline-block; margin-bottom: 10px; }
+  .split-head .headline {
+    font-size: clamp(28px, 3.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    margin: 0 auto 10px;
+    max-width: 22ch;
+  }
+  .split-head .subhead {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 auto;
+    max-width: 56ch;
+  }
+  section.section.dark .split-head {
+    background: rgba(42, 20, 20, 0.88);
+    border-bottom-color: var(--hairline-onDark);
+  }
+  .split-body { min-width: 0; }
+
+  @media (max-width: 640px) {
+    .split-head {
+      padding: 16px 16px 14px;
+      margin-bottom: 32px;
+    }
+    .split-head .eyebrow { font-size: 11px; margin-bottom: 6px; }
+    .split-head .headline { font-size: clamp(22px, 6vw, 30px); margin-bottom: 6px; }
+    .split-head .subhead { font-size: 13px; line-height: 1.35; }
+  }
+
+  .cover {
+    min-height: calc(100vh - 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 22px 60px;
+    position: relative;
+  }
+  .cover .eyebrow { margin-bottom: 28px; }
+  .cover h1.names {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(80px, 14vw, 200px);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+  .cover h1.names .amp {
+    color: var(--accent);
+    font-style: italic;
+    padding: 0 0.04em;
+  }
+  .cover .tagline {
+    font-family: var(--sf);
+    font-size: clamp(22px, 2.4vw, 32px);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.012em;
+    max-width: 30ch;
+    margin: 0 auto 12px;
+    line-height: 1.2;
+  }
+  .cover .sub {
+    font-family: var(--sf);
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 400;
+    color: var(--text-2);
+    max-width: 38ch;
+    margin: 0 auto;
+    line-height: 1.35;
+  }
+  .cover .meta-row {
+    margin-top: 80px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover .meta-row .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--hairline);
+    background: var(--bg-elevated);
+    border-radius: 999px;
+    font-family: var(--sf);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .cover .meta-row .pill .lbl { color: var(--text-3); font-weight: 400; }
+
+  .letter {
+    padding: 140px 22px;
+    text-align: center;
+  }
+  .letter .container { max-width: 760px; }
+  .letter .eyebrow { margin-bottom: 14px; }
+  .letter .name-glyph {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(80px, 13vw, 180px);
+    line-height: 0.95;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+  .letter .name-glyph .stop { color: var(--accent); }
+  .letter p.body-lg {
+    margin: 0 auto 24px;
+    text-align: left;
+    max-width: 60ch;
+  }
+  .letter p.body-lg.intro {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.35;
+    margin-bottom: 40px;
+    letter-spacing: -0.01em;
+  }
+  em.h {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .letter .signoff {
+    margin-top: 56px;
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .letter .signoff .names {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    color: var(--text);
+  }
+
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .tile {
+    position: relative;
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    padding: 32px 28px;
+    grid-column: span 4;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.6s var(--ease-apple), box-shadow 0.6s var(--ease-apple), border-color 0.4s var(--ease-apple);
+  }
+  .tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 50px -16px rgba(92, 26, 27, 0.18);
+    border-color: rgba(92, 26, 27, 0.22);
+  }
+  .tile .num {
+    font-family: var(--sf);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: 0;
+  }
+  .tile h3 {
+    font-family: var(--sf);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    margin: 12px 0 8px;
+  }
+  .tile p {
+    font-family: var(--sf);
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .tile .tag {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    background: rgba(92, 26, 27, 0.08);
+    color: var(--accent);
+    border-radius: 999px;
+    font-family: var(--sf);
+    font-size: 11px;
+    font-weight: 600;
+    width: fit-content;
+  }
+  .tile.featured {
+    grid-column: span 8;
+    background: linear-gradient(135deg, var(--burgundy), #3a0e0f);
+    color: var(--text-onDark);
+    border-color: transparent;
+    min-height: 240px;
+  }
+  .tile.featured h3 { color: var(--text-onDark); font-size: 36px; }
+  .tile.featured p { color: var(--text-onDark-2); font-size: 17px; max-width: 38ch; }
+  .tile.featured .num { color: var(--gold); }
+  .tile.featured .tag { background: rgba(184, 153, 104, 0.18); color: var(--gold); }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .swatch {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    padding: 18px;
+    transition: transform 0.6s var(--ease-apple), box-shadow 0.6s var(--ease-apple);
+  }
+  .swatch:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px -18px rgba(0,0,0,0.2);
+  }
+  .swatch .chip {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .swatch .name {
+    font-family: var(--sf);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .swatch .hex {
+    font-family: var(--sf);
+    font-size: 12px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+
+  .palette-context {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 14px;
+    max-width: var(--max-wide);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .palette-context .stack { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; }
+
+  .frame {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    position: relative;
+  }
+  .frame.tall  { aspect-ratio: 3 / 4; }
+  .frame.wide  { aspect-ratio: 4 / 3; }
+  .frame.square{ aspect-ratio: 1 / 1; }
+  .frame.hero  { aspect-ratio: 16 / 10; }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .konsep {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .konsep .item { text-align: center; }
+  .konsep .item .frame { margin-bottom: 22px; }
+  .konsep .item h4 {
+    font-family: var(--sf);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .konsep .item .caption { margin-top: 6px; }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .pillar {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+    padding: 36px;
+    transition: transform 0.6s var(--ease-apple), box-shadow 0.6s var(--ease-apple);
+  }
+  .pillar:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 50px -18px rgba(92, 26, 27, 0.18);
+  }
+  .pillar .roman {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .pillar h3 {
+    font-family: var(--sf);
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 6px;
+  }
+  .pillar .who {
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--text-3);
+    margin-bottom: 18px;
+  }
+  .pillar p {
+    font-family: var(--sf);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+  .pillar.tone-burgundy { background: linear-gradient(135deg, var(--burgundy), #3a0e0f); border: none; }
+  .pillar.tone-burgundy h3, .pillar.tone-burgundy { color: var(--text-onDark); }
+  .pillar.tone-burgundy p { color: var(--text-onDark-2); }
+  .pillar.tone-burgundy .who { color: var(--text-onDark-2); }
+  .pillar.tone-burgundy .roman { color: var(--gold); }
+
+  .pillar.tone-rose .roman { color: var(--rose); }
+  .pillar.tone-moss .roman { color: var(--moss); }
+  .pillar.tone-gold .roman { color: var(--gold); }
+
+  .tangled {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 22px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .tangled-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .tangled-grid .frame { aspect-ratio: 1 / 1; }
+
+  .tangled-hero .frame { aspect-ratio: 3 / 4; margin-bottom: 22px; }
+  .pull-quote {
+    padding: 22px 28px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 22px;
+  }
+  .pull-quote q {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--text);
+    quotes: none;
+    display: block;
+  }
+  .pull-quote cite {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--sf);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .songket {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .songket .col {
+    background: var(--bg-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 26px;
+    padding: 32px;
+  }
+  .songket .col h3 {
+    font-family: var(--sf);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .songket .col .who {
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  .songket-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .songket-grid .frame { aspect-ratio: 1 / 1; border-radius: 14px; }
+
+  .acc-group { margin-bottom: 48px; max-width: var(--max-wide); margin-left: auto; margin-right: auto; }
+  .acc-group:last-child { margin-bottom: 0; }
+  .acc-head {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 22px;
+  }
+  .acc-head h3 {
+    font-family: var(--sf);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.015em;
+  }
+  .acc-head .label {
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .acc-row { display: grid; gap: 14px; }
+  .acc-row.r3 { grid-template-columns: repeat(3, 1fr); }
+  .acc-row.r4 { grid-template-columns: repeat(4, 1fr); }
+  .acc-row .frame { aspect-ratio: 3 / 4; }
+
+  .lontara {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: var(--max-wide);
+    margin: 0 auto;
+  }
+  .lontara .lhs .eyebrow { margin-bottom: 14px; }
+  .lontara .lhs h2 { margin-bottom: 24px; }
+  .lontara .lhs p { max-width: 42ch; }
+  .lontara .rhs .frame { aspect-ratio: 4 / 5; }
+  .lontara .rhs .frame img { object-fit: contain; background: #2A1414; }
+
+  .sketch {
+    max-width: var(--max-wide);
+    margin: 0 auto;
+    position: relative;
+  }
+  .sketch .frame { aspect-ratio: 16 / 10; border-radius: 22px; }
+  .sketch .frame img { object-fit: contain; background: var(--bg-elevated); }
+  .sketch .tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    padding: 6px 12px;
+    background: rgba(245, 239, 230, 0.92);
+    backdrop-filter: blur(8px);
+    color: var(--accent);
+    border-radius: 999px;
+    font-family: var(--sf);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .sketch-cap {
+    margin-top: 18px;
+    text-align: center;
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--text-onDark-2);
+  }
+  .sketch-cap .mid {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text-onDark);
+    margin: 0 8px;
+  }
+
+  .panels {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: var(--max-wide);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .panel {
+    background: rgba(246, 239, 226, 0.04);
+    border: 1px solid var(--hairline-onDark);
+    border-radius: 22px;
+    padding: 28px;
+    transition: background 0.4s var(--ease-apple), border-color 0.4s var(--ease-apple);
+  }
+  .panel:hover {
+    background: rgba(246, 239, 226, 0.07);
+    border-color: rgba(184, 153, 104, 0.3);
+  }
+  .panel .n {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .panel .ch {
+    font-family: var(--sf);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .panel h4 {
+    font-family: var(--sf);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-onDark);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .panel p {
+    font-family: var(--sf);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-onDark-2);
+  }
+
+  .story-refs {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 18px;
+    max-width: var(--max-wide);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .story-refs .item .frame { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .story-refs .item .caption { margin-top: 10px; text-align: center; }
+
+  .closing {
+    text-align: center;
+    padding: 160px 22px 120px;
+  }
+  .closing .container { max-width: 720px; }
+  .closing h2 {
+    font-family: var(--sf);
+    font-weight: 600;
+    font-size: clamp(56px, 9vw, 112px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .closing h2 .name {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .closing p {
+    font-family: var(--sf);
+    font-size: 21px;
+    line-height: 1.4;
+    color: var(--text-2);
+    max-width: 32ch;
+    margin: 0 auto 56px;
+  }
+  .closing .footer {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 32px;
+    border-top: 1px solid var(--hairline);
+    font-family: var(--sf);
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .closing .footer .accent {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s var(--ease-apple),
+      transform 0.9s var(--ease-apple);
+    transition-delay: calc(var(--i, 0) * 70ms);
+    will-change: opacity, transform;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  .frame.reveal {
+    opacity: 0; transform: none;
+    transition: opacity 1.1s var(--ease-apple);
+  }
+  .frame.reveal.in { opacity: 1; }
+
+  .frame[data-parallax] img {
+    transform: translate3d(0, var(--p, 0px), 0);
+    transition: transform 0.1s linear;
+    will-change: transform;
+  }
+
+  .cover > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: coverIn 1.1s var(--ease-apple) forwards;
+  }
+  .cover > *:nth-child(1) { animation-delay: 0.15s; }
+  .cover > *:nth-child(2) { animation-delay: 0.30s; }
+  .cover > *:nth-child(3) { animation-delay: 0.50s; }
+  .cover > *:nth-child(4) { animation-delay: 0.70s; }
+  .cover > *:nth-child(5) { animation-delay: 0.90s; }
+  @keyframes coverIn { to { opacity: 1; transform: translateY(0); } }
+
+  .cover {
+    transform-origin: center 40%;
+    will-change: transform, opacity;
+  }
+  .cover-stage {
+    transform: scale(calc(1 - var(--cover-out, 0) * 0.04)) translateY(calc(var(--cover-out, 0) * -16px));
+    opacity: calc(1 - var(--cover-out, 0) * 0.55);
+    transition: transform 0.1s linear, opacity 0.1s linear;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .frame.reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .cover > * { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .cover-stage { transform: none !important; opacity: 1 !important; }
+  }
+
+  @media (max-width: 1024px) {
+    section.section { padding: 96px 22px; }
+    .index-grid { grid-template-columns: repeat(6, 1fr); }
+    .tile { grid-column: span 3; }
+    .tile.featured { grid-column: span 6; }
+    .palette-grid { grid-template-columns: repeat(3, 1fr); }
+    .palette-context { grid-template-columns: 1fr 1fr; }
+    .palette-context .stack { grid-column: span 2; grid-template-rows: auto; grid-template-columns: 1fr 1fr; }
+    .konsep { grid-template-columns: 1fr 1fr 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .tangled { grid-template-columns: 1fr; }
+    .songket { grid-template-columns: 1fr; }
+    .acc-row.r4 { grid-template-columns: 1fr 1fr; }
+    .acc-row.r3 { grid-template-columns: 1fr 1fr; }
+    .lontara { grid-template-columns: 1fr; gap: 36px; }
+    .panels { grid-template-columns: 1fr 1fr; }
+    .story-refs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    section.section { padding: 64px 16px; }
+    .runhead .inner { padding: 0 16px; }
+    .runhead .meta { display: none; }
+    .runhead .brand { font-size: 13px; }
+    .cover { padding: 60px 18px 40px; }
+    .cover .meta-row { gap: 10px; margin-top: 48px; }
+    .cover .meta-row .pill { padding: 8px 14px; font-size: 12px; }
+    .letter { padding: 80px 18px; }
+    .letter .name-glyph { margin-bottom: 32px; }
+    .letter p.body-lg.intro { font-size: 20px; margin-bottom: 28px; }
+    .letter p.body-lg { font-size: 17px; }
+    .letter .signoff { margin-top: 36px; }
+    .index-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tile { grid-column: span 1; padding: 24px 20px; min-height: 0; }
+    .tile.featured { grid-column: span 2; padding: 28px 24px; min-height: 0; }
+    .tile.featured h3 { font-size: 26px; }
+    .tile.featured p { font-size: 15px; }
+    .tile h3 { font-size: 20px; }
+    .palette-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .swatch { padding: 12px; border-radius: 16px; }
+    .swatch .chip { border-radius: 10px; margin-bottom: 10px; }
+    .swatch .name { font-size: 13px; }
+    .swatch .hex { font-size: 11px; }
+    .palette-context { grid-template-columns: 1fr; gap: 12px; }
+    .palette-context .stack { grid-column: auto; grid-template-columns: 1fr 1fr; }
+    .konsep { grid-template-columns: 1fr; gap: 24px; }
+    .pillar { padding: 26px; border-radius: 18px; }
+    .pillar .roman { font-size: 42px; margin-bottom: 12px; }
+    .pillar h3 { font-size: 24px; }
+    .tangled-grid { grid-template-rows: auto; gap: 10px; }
+    .tangled-grid .frame { min-height: 160px; }
+    .songket .col { padding: 24px; border-radius: 20px; }
+    .songket .col h3 { font-size: 24px; }
+    .songket-grid { gap: 10px; }
+    .acc-head h3 { font-size: 22px; }
+    .panels { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel { padding: 22px; border-radius: 18px; }
+    .panel .n { font-size: 36px; margin-bottom: 12px; }
+    .panel h4 { font-size: 18px; }
+    .story-refs { grid-template-columns: 1fr; gap: 14px; }
+    .closing { padding: 100px 18px 80px; }
+    .closing p { font-size: 18px; margin-bottom: 40px; }
+    .closing .footer { flex-direction: column; gap: 6px; padding-top: 24px; }
+    .closing .footer span:nth-child(2),
+    .closing .footer span:nth-child(4) { display: none; }
+  }
+  @media (max-width: 480px) {
+    .runhead .brand span:nth-child(2) { display: none; }
+    .cover .meta-row { flex-direction: column; gap: 8px; align-items: stretch; max-width: 280px; margin-left: auto; margin-right: auto; }
+    .cover .meta-row .pill { justify-content: center; }
+    .palette-grid { grid-template-columns: 1fr 1fr; }
+    .acc-row.r3, .acc-row.r4 { grid-template-columns: 1fr 1fr; }
+    .panels { grid-template-columns: 1fr; }
+    .lontara { grid-template-columns: 1fr; gap: 24px; }
+    .frame { border-radius: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav class="rail" id="rail" aria-label="Spread navigation"></nav>
+
+<header class="runhead">
+  <div class="inner">
+    <div class="brand">
+      <span class="mono">R&amp;D</span>
+      <span>Moodboard</span>
+    </div>
+    <div class="meta">Prepared for Caca · September 2026</div>
+  </div>
+</header>
+
+<section class="cover" data-screen-label="01 Cover">
+  <div class="cover-stage" style="display: contents;">
+    <div class="eyebrow">The wedding of</div>
+    <h1 class="names">Rafli <span class="amp">&amp;</span> Dita</h1>
+    <p class="tagline">A folder of references, not instructions.</p>
+    <p class="sub">Kami kumpulkan apa yang menggerakkan kami — warna, kain, satu film, satu aksara. Selebihnya, kami percaya pada tanganmu.</p>
+    <div class="meta-row">
+      <span class="pill"><span class="lbl">Date</span> 12 · 09 · 2026</span>
+      <span class="pill"><span class="lbl">Venue</span> Hotel Bidakara, Jakarta</span>
+      <span class="pill"><span class="lbl">Vol.</span> 01 — Moodboard</span>
+    </div>
+  </div>
+</section>
+
+<section class="section letter" data-screen-label="02 A letter">
+  <div class="container">
+    <div class="eyebrow">A note for</div>
+    <div class="name-glyph">Caca<span class="stop">.</span></div>
+
+    <p class="body-lg intro">Halo, dan terima kasih sudah mau jalan bareng kami.</p>
+
+    <p class="body-lg">
+      Ini bukan brief — anggap saja folder referensi. Kami kumpulkan
+      hal-hal yang menarik perhatian kami: warna, motif, suasana,
+      film yang Dita cintai sejak kecil, huruf yang Rafli tumbuh dengannya.
+    </p>
+    <p class="body-lg">
+      Tujuannya satu: memberi <em class="h">kamu</em> bahan baku, bukan
+      perintah jadi. Kalau ada arah yang menurutmu lebih indah,
+      atau referensi yang justru sebaiknya dilepas — kami senang
+      mendengarnya.
+    </p>
+    <p class="body-lg">
+      Yang paling kami ingin terasa: <em class="h">personal,
+      tidak template,</em> dan terasa kami banget.
+    </p>
+
+    <div class="signoff">
+      With love,
+      <span class="names">Rafli &amp; Dita</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="03 Scope">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Scope of work</div>
+      <h2 class="headline">Yang kami <em>perlukan</em>.</h2>
+      <p class="subhead">Daftar ini bisa berubah — beri tahu kami kalau ada yang sebaiknya digabung, dipisah, atau ditambah.</p>
+    </aside>
+    <div class="split-body">
+      <div class="index-grid">
+        <div class="tile featured">
+          <div>
+            <div class="num">01</div>
+            <h3>Logo &amp; Monogram</h3>
+            <p>Akan dicetak di souvenir — diprioritaskan di awal sebelum elemen lain disusun.</p>
+          </div>
+          <span class="tag">Priority</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">02</div>
+            <h3>Undangan Fisik</h3>
+            <p>Cetak premium dengan finishing yang tactile.</p>
+          </div>
+          <span class="tag">Print</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">03</div>
+            <h3>Undangan Virtual</h3>
+            <p>Versi share-able untuk WhatsApp dan sosial.</p>
+          </div>
+          <span class="tag">Digital</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">04</div>
+            <h3>Packaging Souvenir</h3>
+            <p>Dua tier — reguler dan tier VIP.</p>
+          </div>
+          <span class="tag">Print</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">05</div>
+            <h3>Frame Photobooth</h3>
+            <p>Untuk tamu di lokasi resepsi.</p>
+          </div>
+          <span class="tag">Venue</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">06</div>
+            <h3>Frame Livestreaming</h3>
+            <p>Overlay siaran untuk tamu jarak jauh.</p>
+          </div>
+          <span class="tag">Digital</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">07</div>
+            <h3>Wall of Story</h3>
+            <p>Storyboard naratif saat resepsi.</p>
+          </div>
+          <span class="tag">Installation</span>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="num">08</div>
+            <h3>Template Aset</h3>
+            <p>Story Instagram dan derivatif sosial lain.</p>
+          </div>
+          <span class="tag">Social</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="04 Palette">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Palette</div>
+      <h2 class="headline">Warna yang <em>kami suka</em>.</h2>
+      <p class="subhead">Merah, pink, hijau, dengan hint of soft yellow dan broken white. Anggap nilainya, bukan hex-nya.</p>
+    </aside>
+    <div class="split-body">
+      <div class="palette-grid">
+        <div class="swatch"><div class="chip" style="background:#5C1A1B"></div><div class="name">Burgundy</div><div class="hex">#5C1A1B</div></div>
+        <div class="swatch"><div class="chip" style="background:#B85042"></div><div class="name">Dusty Rose</div><div class="hex">#B85042</div></div>
+        <div class="swatch"><div class="chip" style="background:#B89968"></div><div class="name">Muted Gold</div><div class="hex">#B89968</div></div>
+        <div class="swatch"><div class="chip" style="background:#6B7A4B"></div><div class="name">Olive Moss</div><div class="hex">#6B7A4B</div></div>
+        <div class="swatch"><div class="chip" style="background:#4A5235"></div><div class="name">Forest</div><div class="hex">#4A5235</div></div>
+        <div class="swatch"><div class="chip" style="background:#F5EFE6;outline:1px solid var(--hairline);outline-offset:-1px"></div><div class="name">Cream</div><div class="hex">#F5EFE6</div></div>
+      </div>
+
+      <div class="palette-context">
+        <div class="frame"><img src="images/image1.jpeg" alt="Color mood · bridesmaids / bouquets"></div>
+        <div class="frame"><img src="images/image2.png" alt="Pantone palette reference"></div>
+        <div class="stack">
+          <div class="frame wide"><img src="images/image3.png" alt="Burgundy & cream mood"></div>
+          <div class="frame wide"><img src="images/image4.png" alt="Forest & berry mood"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="05 Form factor">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Form factor</div>
+      <h2 class="headline">Bentuk &amp; <em>finishing</em>.</h2>
+      <p class="subhead">Tiga arah yang menarik untuk undangan fisik. Boleh datang dengan bentuk lain yang menurutmu cocok.</p>
+    </aside>
+    <div class="split-body">
+      <div class="konsep">
+        <div class="item">
+          <div class="frame tall"><img src="images/image5.jpeg" alt="Folded card reference"></div>
+          <h4>Folded Card</h4>
+          <div class="caption">Multi-panel reveal</div>
+        </div>
+        <div class="item">
+          <div class="frame tall"><img src="images/image6.jpeg" alt="Embossed detail"></div>
+          <h4>Embossed Detail</h4>
+          <div class="caption">Tactile finishing</div>
+        </div>
+        <div class="item">
+          <div class="frame tall"><img src="images/image7.jpeg" alt="Pocketed reference"></div>
+          <h4>Pocketed</h4>
+          <div class="caption">Layered &amp; secret</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="06 Four threads">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Threads of the story</div>
+      <h2 class="headline">Empat <em>benang merah</em>.</h2>
+      <p class="subhead">Bukan empat brief terpisah — empat hal yang sering kami sebut saat mengobrol tentang hari ini.</p>
+    </aside>
+    <div class="split-body">
+      <div class="pillars">
+        <div class="pillar tone-burgundy">
+          <div class="roman">I</div>
+          <h3>Tangled</h3>
+          <div class="who">Dita's all-time favourite</div>
+          <p>Lampion terbang, sundrop flower, ukiran bunga. Warna film aslinya ungu — buat kami, suasananya yang penting, bukan palet warnanya.</p>
+        </div>
+        <div class="pillar tone-rose">
+          <div class="roman">II</div>
+          <h3>Palembang &amp; Bugis</h3>
+          <div class="who">Our heritage</div>
+          <p>Hint motif songket dari kedua keluarga — lewat ornamen kain, aksesoris kepala pengantin, atau detail lain.</p>
+        </div>
+        <div class="pillar tone-moss">
+          <div class="roman">III</div>
+          <h3>Aksara Lontara</h3>
+          <div class="who">Rafli's request</div>
+          <p>Selipan tulisan huruf Lontara sebagai elemen kaligrafi. Kecil tidak apa-apa — yang penting hadir.</p>
+        </div>
+        <div class="pillar tone-gold">
+          <div class="roman">IV</div>
+          <h3>Ilustrasi Pengantin</h3>
+          <div class="who">Style — open for discussion</div>
+          <p>Dengan wajah atau tanpa wajah? Kami belum yakin. Kalau kamu punya pendapat kuat, kami mau dengar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="07 Tangled">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Thread I</div>
+      <h2 class="headline">Tangled.</h2>
+      <p class="subhead">Bukan literal — bukan ungu, bukan Disney. Yang kami cari: rasa hangat lampion di langit malam.</p>
+    </aside>
+    <div class="split-body">
+      <div class="tangled">
+        <div class="tangled-grid">
+          <div class="frame"><img src="images/image8.png" alt="Invitation reference"></div>
+          <div class="frame"><img src="images/image9.png" alt="Sundrop flower"></div>
+          <div class="frame"><img src="images/image10.png" alt="Floral carving detail"></div>
+          <div class="frame"><img src="images/image11.png" alt="Invitation detail"></div>
+        </div>
+        <div class="tangled-hero">
+          <div class="frame tall"><img src="images/image15.png" alt="The lantern scene"></div>
+          <div class="pull-quote">
+            <q>Adegan lampion di langit — ini scene favorit Dita sejak kecil. Kalau ada satu hal yang mau direferensikan dari Tangled, ini dia.</q>
+            <cite>— Dita</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="08 Songket">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Thread II · Songket</div>
+      <h2 class="headline">Dua warisan, <em>satu hari</em>.</h2>
+      <p class="subhead">Motif songket dari kedua sisi keluarga. Tidak harus dua-duanya muncul dengan porsi yang sama.</p>
+    </aside>
+    <div class="split-body">
+      <div class="songket">
+        <div class="col">
+          <h3>Palembang</h3>
+          <div class="who">Dita's heritage</div>
+          <div class="songket-grid">
+            <div class="frame"><img src="images/image16.png" alt="Songket Palembang"></div>
+            <div class="frame"><img src="images/image17.png" alt="Songket Palembang"></div>
+            <div class="frame"><img src="images/image18.png" alt="Songket Palembang"></div>
+            <div class="frame"><img src="images/image19.png" alt="Songket Palembang"></div>
+          </div>
+        </div>
+        <div class="col">
+          <h3>Bugis</h3>
+          <div class="who">Rafli's heritage</div>
+          <div class="songket-grid">
+            <div class="frame"><img src="images/image20.png" alt="Songket Bugis"></div>
+            <div class="frame"><img src="images/image21.png" alt="Songket Bugis"></div>
+            <div class="frame"><img src="images/image22.png" alt="Songket Bugis"></div>
+            <div class="frame"><img src="images/image23.png" alt="Songket Bugis"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="09 Asesoris">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Thread II · Continued</div>
+      <h2 class="headline">Asesoris <em>pengantin</em>.</h2>
+      <p class="subhead">Inspirasi headpiece dan ornamen kepala dari kedua tradisi.</p>
+    </aside>
+    <div class="split-body">
+      <div class="acc-group">
+        <div class="acc-head"><h3>Palembang</h3><span class="label">Dita</span></div>
+        <div class="acc-row r3">
+          <div class="frame"><img src="images/image24.png" alt="Headpiece Palembang"></div>
+          <div class="frame"><img src="images/image25.png" alt="Headpiece Palembang"></div>
+          <div class="frame"><img src="images/image29.JPG" alt="Aksesoris Palembang"></div>
+        </div>
+      </div>
+
+      <div class="acc-group">
+        <div class="acc-head"><h3>Bugis</h3><span class="label">Rafli</span></div>
+        <div class="acc-row r4">
+          <div class="frame"><img src="images/image26.png" alt="Headpiece Bugis"></div>
+          <div class="frame"><img src="images/image27.png" alt="Headpiece Bugis"></div>
+          <div class="frame"><img src="images/image28.png" alt="Headpiece Bugis"></div>
+          <div class="frame"><img src="images/image30.png" alt="Headpiece Bugis"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="10 Lontara">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow">Thread III</div>
+      <h2 class="headline">Aksara <em>Lontara</em>.</h2>
+      <p class="subhead">Tulisan tradisional dari tanah Bugis — bisa diselipkan sebagai aksen kaligrafi.</p>
+    </aside>
+    <div class="split-body">
+      <div class="lontara">
+        <div class="lhs">
+          <p class="body-lg">
+            Kami senang kalau bisa diselipkan sebagai aksen kaligrafi — bisa berupa nama,
+            bisa berupa kata pendek. Tidak harus besar, tidak harus
+            mencolok. <em class="h">Kehadirannya yang berarti.</em>
+          </p>
+        </div>
+        <div class="rhs">
+          <div class="frame"><img src="images/image32.png" alt="Sample tulisan Lontara"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" data-screen-label="11 Wall of Story">
+  <div class="split">
+    <aside class="split-head">
+      <div class="eyebrow" style="color: var(--gold);">Chapter · Wall of Story</div>
+      <h2 class="headline">The story <em style="color: var(--gold);">of us</em>.</h2>
+      <p class="subhead">Instalasi naratif untuk tamu — empat panel cerita yang membawa orang lewat perjalanan kami. Sketsa awal di bawah; bukan layout final.</p>
+    </aside>
+    <div class="split-body">
+      <div class="sketch">
+        <span class="tag">Original sketch</span>
+        <div class="frame hero"><img src="images/image36.jpg" alt="Hand-drawn storyboard · The Story of Us"></div>
+        <div class="sketch-cap">
+          Hand-drawn concept <span class="mid">— The Story of Us —</span> Rafli &amp; Dita
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel">
+          <div class="n">I</div>
+          <div class="ch">Our background</div>
+          <h4>Where we come from</h4>
+          <p>Peta perjalanan childhood — Sumatera, Sulawesi, Jakarta. Foto-foto lama yang membentuk siapa kami.</p>
+        </div>
+        <div class="panel">
+          <div class="n">II</div>
+          <div class="ch">Our journey</div>
+          <h4>Pursuing dreams</h4>
+          <p>Bandung &amp; Semarang. Dua kota, dua jalan, satu musim yang menumbuhkan kami masing-masing.</p>
+        </div>
+        <div class="panel">
+          <div class="n">III</div>
+          <div class="ch">Our story begins</div>
+          <h4>The moments that changed</h4>
+          <p>First met, first dinner, engagement, wedding day — busur cerita yang membawa kami ke sini.</p>
+        </div>
+        <div class="panel">
+          <div class="n">IV</div>
+          <div class="ch">Through your eyes</div>
+          <h4>Share your perspective</h4>
+          <p>Wall kosong untuk tamu menempelkan memori, pesan, dan harapan.</p>
+        </div>
+      </div>
+
+      <div class="story-refs">
+        <div class="item">
+          <div class="frame"><img src="images/image34.png" alt="Polished mood reference"></div>
+          <div class="caption" style="color: var(--text-onDark-2);">Polished mood reference</div>
+        </div>
+        <div class="item">
+          <div class="frame"><img src="images/image35.png" alt="Venue installation"></div>
+          <div class="caption" style="color: var(--text-onDark-2);">Venue installation</div>
+        </div>
+        <div class="item">
+          <div class="frame"><img src="images/image33.png" alt="Story wall layout"></div>
+          <div class="caption" style="color: var(--text-onDark-2);">Story wall layout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" data-screen-label="12 Closing">
+  <div class="container">
+    <h2>Terima kasih,<br><span class="name">Caca</span>.</h2>
+    <p>Semoga halaman-halaman ini lebih membantumu memulai daripada mengikatmu.</p>
+    <div class="footer">
+      <span class="accent">Rafli &amp; Dita</span>
+      <span>·</span>
+      <span>12 September 2026</span>
+      <span>·</span>
+      <span>Hotel Bidakara, Jakarta</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const spreads = Array.from(document.querySelectorAll('[data-screen-label]'));
+  const rail = document.getElementById('rail');
+  if (rail && spreads.length) {
+    spreads.forEach((s, i) => {
+      const label = s.getAttribute('data-screen-label') || '';
+      const a = document.createElement('a');
+      a.href = '#spread-' + i;
+      s.id = 'spread-' + i;
+      a.innerHTML = '<span class="label">' + label.replace(/^\d+\s*/, '') + '</span><span class="dot"></span>';
+      rail.appendChild(a);
+    });
+  }
+
+  if (!reduce) {
+    const revealSelector = [
+      '.section-header > *',
+      '.letter .eyebrow', '.letter .name-glyph', '.letter p', '.letter .signoff',
+      '.tile',
+      '.swatch',
+      '.palette-context > *',
+      '.konsep .item',
+      '.pillar',
+      '.tangled-grid > *',
+      '.tangled-hero > *',
+      '.songket .col',
+      '.acc-group',
+      '.lontara .lhs > *',
+      '.lontara .rhs',
+      '.sketch',
+      '.panel',
+      '.story-refs .item',
+      '.closing h2', '.closing p', '.closing .footer'
+    ].join(',');
+
+    document.querySelectorAll(revealSelector).forEach(el => el.classList.add('reveal'));
+    document.querySelectorAll('.frame').forEach(el => el.classList.add('reveal'));
+
+    const staggerGroups = [
+      '.index-grid', '.palette-grid', '.palette-context', '.konsep', '.pillars',
+      '.tangled-grid', '.songket', '.acc-row', '.panels', '.story-refs'
+    ];
+    staggerGroups.forEach(sel => {
+      document.querySelectorAll(sel).forEach(group => {
+        Array.from(group.children).forEach((child, i) => {
+          child.style.setProperty('--i', i);
+        });
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  }
+
+  const progress = document.getElementById('scrollProgress');
+  const cover = document.querySelector('.cover');
+  const railLinks = rail ? Array.from(rail.querySelectorAll('a')) : [];
+  const railTargets = railLinks.map(a => document.querySelector(a.getAttribute('href')));
+
+  const parallaxEls = reduce ? [] : Array.from(document.querySelectorAll('.frame'));
+  parallaxEls.forEach(el => el.setAttribute('data-parallax', ''));
+
+  let ticking = false;
+  const tick = () => {
+    const sy = window.scrollY;
+    const wh = window.innerHeight;
+    const docH = document.documentElement.scrollHeight - wh;
+
+    if (progress) {
+      const pct = Math.max(0, Math.min(1, sy / Math.max(1, docH)));
+      progress.style.width = (pct * 100).toFixed(2) + '%';
+    }
+
+    if (cover && !reduce) {
+      const ch = cover.offsetHeight;
+      const out = Math.max(0, Math.min(1, sy / Math.max(1, ch * 0.7)));
+      cover.style.setProperty('--cover-out', out.toFixed(3));
+    }
+
+    if (railTargets.length) {
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      const probe = sy + wh * 0.3;
+      railTargets.forEach((t, i) => {
+        if (!t) return;
+        const top = t.offsetTop;
+        const bottom = top + t.offsetHeight;
+        const dist = (probe >= top && probe <= bottom) ? 0 : Math.min(Math.abs(probe - top), Math.abs(probe - bottom));
+        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+      });
+      railLinks.forEach((a, i) => a.classList.toggle('active', i === bestIdx));
+    }
+
+    if (!reduce) {
+      for (let i = 0; i < parallaxEls.length; i++) {
+        const el = parallaxEls[i];
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > wh + 100) continue;
+        const center = r.top + r.height / 2;
+        const t = (center - wh / 2) / (wh / 2);
+        const p = -t * 6;
+        el.style.setProperty('--p', p.toFixed(2) + 'px');
+      }
+    }
+
+    ticking = false;
+  };
+  const onScroll = () => { if (!ticking) { requestAnimationFrame(tick); ticking = true; } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  tick();
+})();
+</script>
+
+</body>
+</html>
